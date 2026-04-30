@@ -1,0 +1,28 @@
+# Context Management
+
+This project uses a shared context database via the `context-mcp-server` MCP server. The project identifier is auto-detected from the git repo and branch name.
+
+## Before compacting, clearing, or ending a session
+
+**Always** save important context from this session before compacting or clearing. This includes:
+
+- Architectural or design **decisions** made during this session
+- New **conventions** established (naming patterns, file structures, etc.)
+- **Bugs** discovered and their workarounds
+- **Dependencies** added or changed
+- Any context that would be useful in a future session
+
+Use `context_write` with the appropriate category. You do not need to pass a project — it auto-detects.
+
+## At the start of a session
+
+Use `context_summary` (no arguments needed) to load existing project context.
+
+## Categories
+
+- `decision` — architectural and design decisions
+- `convention` — coding standards, naming patterns
+- `sprint` — current sprint context, tickets, goals
+- `dependency` — key dependencies and version notes
+- `bug` — known issues and workarounds
+- `general` — anything else
